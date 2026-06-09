@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lyrics & Chords Directory | Praise & Worship</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FORCED LOCAL STYLING TO INTEGRATE SONG IMAGES -->
+    <style>
+        /* Wallpaper Setup for Lyrics Directory */
+        .lyrics-page-bg {
+            /* This live link automatically pulls a stunning, dim ambient stage background */
+            background: linear-gradient(rgba(15, 17, 21, 0.8), rgba(15, 17, 21, 0.95)),
+                url('image/lyrics\ image.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+            /* Dynamic parallax scroll effect */
+            min-height: 100vh;
+        }
+
+
+        .song-list-container {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            padding: 0 1rem;
+        }
+
+        .song-row-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1e222b !important;
+            padding: 1rem 2rem 1rem 1rem;
+            /* Reduced left padding to blend with the image thumbnail */
+            border-radius: 8px;
+            text-decoration: none !important;
+            color: #ffffff !important;
+            transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+            border-left: 4px solid transparent;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .song-row-item:hover {
+            background-color: #262b36 !important;
+            transform: translateX(6px) translateY(-2px);
+            border-left: 4px solid #38bdf8;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* NEW: Left-side image container styling */
+        .song-thumbnail-box {
+            width: 80px;
+            height: 50px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            /* Prevents the image container from compressing */
+            background-color: #0f1115;
+        }
+
+        .song-thumbnail-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: fill;
+            /* Matches the distortion-free configuration used on your videos page */
+            display: block;
+        }
+
+        .song-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff !important;
+            flex: 2;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .song-artist {
+            font-size: 1.05rem;
+            color: #94a3b8 !important;
+            flex: 1;
+            text-align: left;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        .view-btn {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #38bdf8 !important;
+            font-family: 'Inter', sans-serif;
+        }
+
+        @media (max-width: 600px) {
+            .song-row-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+                padding: 1.5rem;
+            }
+
+            .song-thumbnail-box {
+                width: 100%;
+                height: 120px;
+                margin-right: 0;
+                margin-bottom: 0.5rem;
+            }
+
+            .song-title {
+                font-size: 1.2rem;
+            }
+
+            .song-artist {
+                font-size: 0.95rem;
+            }
+
+            .view-btn {
+                align-self: flex-end;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="lyrics-page-bg">
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">PRAISE & WORSHIP</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="videos.html">Videos</a></li>
+                <li><a href="lyrics.html" style="color: #f1f5f9;">Lyrics & Chords</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Connect</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Lyrics Vault Content -->
+    <section style="margin-top: 120px; padding: 4rem 5%; text-align: center; min-height: calc(100vh - 240px);">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.8rem; margin-bottom: 0.5rem; color: #ffffff;">
+            Song Library</h2>
+        <p style="color: #94a3b8; margin-bottom: 3rem; font-size: 1.1rem;">Select a track below to view the guitar
+            chords, transpose guides, and scrolling lyrics.</p>
+
+        <!-- Search Bar Box Container Layout -->
+        <div class="search-wrapper" style="max-width: 850px; margin: 0 auto 3rem auto; padding: 0 1rem;">
+            <input type="text" id="songSearchInput" placeholder="🔍 Search by song title or artist..."
+                style="width: 100%; padding: 1.2rem 1.8rem; background-color: #1e222b; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #ffffff; font-size: 1.1rem; font-family: 'Inter', sans-serif; outline: none; transition: border-color 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        </div>
+
+        <!-- SONG LIST BLOCK WITH EMBEDDED IMAGES -->
+        <div class="song-list-container">
+            <!-- Song Link 1 -->
+            <a href="awesome-god-chords.html" class="song-row-item">
+                <div class="song-thumbnail-box">
+                    <img src="image/awesome-god-hq.jpg.png" alt="Awesome God">
+                </div>
+                <span class="song-title">Awesome God</span>
+                <span class="song-artist">Yogya Praise</span>
+                <span class="view-btn">View Chords &rarr;</span>
+            </a>
+
+            <!-- Song Link 2 -->
+            <a href="yeshua-chords.html" class="song-row-item">
+                <div class="song-thumbnail-box">
+                    <img src="image/session2.jpg.png" alt="Yeshua">
+                </div>
+                <span class="song-title">Yeshua Praise Session</span>
+                <span class="song-artist">Yogya Praise</span>
+                <span class="view-btn">View Chords &rarr;</span>
+            </a>
+
+            <!-- Song Link 3 -->
+            <a href="kaun-hai-chords.html" class="song-row-item">
+                <div class="song-thumbnail-box">
+                    <img src="image/session3.jpg.png" alt="Kaun Hai">
+                </div>
+                <span class="song-title">Kaun Hai</span>
+                <span class="song-artist">Yogya Praise</span>
+                <span class="view-btn">View Chords &rarr;</span>
+            </a>
+
+            <!-- Fallback message block if nothing matches search values -->
+            <div id="noSongsMessage"
+                style="display: none; color: #94a3b8; padding: 3rem; font-size: 1.2rem; font-family: 'Inter', sans-serif;">
+                No songs found matching your search.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p
+            style="text-align: center; color: #64748b; font-size: 0.9rem; padding: 2rem 0; border-top: 1px solid rgba(255, 255, 255, 0.05); max-width: 850px; margin: 4rem auto 0 auto;">
+            &copy; 2026 Praise & Worship Ministry. All rights reserved.</p>
+    </footer>
+
+    <!-- INTERACTIVE FILTER SEARCH JAVASCRIPT ENGINE -->
+    <script>
+        const searchInput = document.getElementById('songSearchInput');
+        const songRows = document.querySelectorAll('.song-row-item');
+        const noResultsMessage = document.getElementById('noSongsMessage');
+
+        searchInput.addEventListener('input', function () {
+            const filterValue = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            songRows.forEach(row => {
+                const titleText = row.querySelector('.song-title').textContent.toLowerCase();
+                const artistText = row.querySelector('.song-artist').textContent.toLowerCase();
+
+                if (titleText.includes(filterValue) || artistText.includes(filterValue)) {
+                    row.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                noResultsMessage.style.display = 'block';
+            } else {
+                noResultsMessage.style.display = 'none';
+            }
+        });
+
+        searchInput.addEventListener('focus', () => { searchInput.style.borderColor = '#38bdf8'; });
+        searchInput.addEventListener('blur', () => { searchInput.style.borderColor = 'rgba(255,255,255,0.1)'; });
+    </script>
+
+</body>
+
+</html>
